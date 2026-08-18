@@ -473,7 +473,7 @@ func (c *CSSParser) parseBraceOpen(index *int) {
 
 func (c *CSSParser) parseColon(index *int) {
 	if c.defRule != nil && c.defRule.IsSpecialProperty() || !c.inSelector {
-		c.stack = append(c.stack, AT)
+		c.stack = append(c.stack, COLON)
 		return
 	}
 	c.defRule = NewRule(c.stack, *index, c.charPoint)
